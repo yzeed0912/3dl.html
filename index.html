@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>وزارة العدل لدولة SM</title>
+    <style>
+        body { background-color: #121212; color: white; font-family: 'Arial', sans-serif; text-align: center; }
+        .container { padding: 20px; }
+        h1 { color: #d4af37; }
+        
+        /* الأزرار والقوائم */
+        .btn { background: #1a4d33; color: white; padding: 15px 25px; border: none; border-radius: 8px; cursor: pointer; margin: 10px; font-size: 16px; }
+        .status-box { background: #1e1e1e; padding: 20px; border: 1px solid #333; margin: 15px; border-radius: 10px; }
+        .disabled { color: #ff6b6b; font-weight: bold; }
+        
+        /* عدادات */
+        .stats { display: flex; justify-content: center; gap: 20px; }
+        .stat-card { background: #252525; padding: 20px; border-radius: 10px; border-bottom: 3px solid #d4af37; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>⚖️ وزارة العدل لدولة SM</h1>
+
+    <button class="btn" onclick="openReport()">رفع قضية</button>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3>القضايا المنظور إليها</h3>
+            <p id="count1">125</p>
+        </div>
+        <div class="stat-card">
+            <h3>القضايا التي لم يتم النظر عليها</h3>
+            <p id="count2">200</p>
+        </div>
+    </div>
+
+    <div class="status-box">
+        <h3>حالة تقديم القضاة</h3>
+        <p class="disabled">مغلق حالياً ❌</p>
+    </div>
+</div>
+
+<script>
+    // نظام العدادات اليومي
+    function updateCounters() {
+        let c1 = parseInt(localStorage.getItem('c1')) || 125;
+        let c2 = parseInt(localStorage.getItem('c2')) || 200;
+        
+        // زيادة 10 كل يوم (محاكاة)
+        document.getElementById('count1').innerText = c1;
+        document.getElementById('count2').innerText = c2;
+    }
+    
+    // دالة فتح نموذج القضية
+    function openReport() {
+        let discordName = prompt("أدخل اسم حسابك في ديسكورد:");
+        let suspectName = prompt("أدخل اسم حساب المتهم:");
+        let details = prompt("اشرح تفاصيل القضية:");
+        
+        if(discordName && suspectName && details) {
+            alert("تم إرسال بلاغك بنجاح يا " + discordName);
+        }
+    }
+
+    updateCounters();
+</script>
+
+</body>
+</html>
